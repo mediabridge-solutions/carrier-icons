@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getTrackingUrl = getTrackingUrl;
+exports.getStatusApiUrl = getStatusApiUrl;
 exports.detectCarrierByTrackingNumber = detectCarrierByTrackingNumber;
 const registry_1 = require("./registry");
 /**
@@ -17,6 +18,15 @@ function getTrackingUrl(carrier, trackingNumber, postalCode) {
         url = url.replace('{postalCode}', encodeURIComponent(String(postalCode).trim()));
     }
     return url;
+}
+/**
+ * The carrier's public JSON status endpoint for a tracking number (tracking.statusApiTemplate), or
+ * null when the carrier has none.
+ */
+function getStatusApiUrl(carrier, trackingNumber) {
+    if (!carrier || !trackingNumber || !carrier.tracking?.statusApiTemplate)
+        return null;
+    return carrier.tracking.statusApiTemplate.replace('{trackingNumber}', encodeURIComponent(String(trackingNumber).trim()));
 }
 /**
  * The carrier a tracking number belongs to, judged by its format alone (CarrierTrackingConfig

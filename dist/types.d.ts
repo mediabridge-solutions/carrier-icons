@@ -10,6 +10,11 @@ export interface CarrierColors {
 export interface CarrierTrackingConfig {
     /** URL template where {trackingNumber} and {postalCode} will be replaced */
     urlTemplate?: string;
+    /**
+     * Public JSON status endpoint behind the tracking page, same placeholders as urlTemplate. For
+     * servers polling shipment status without carrier API credentials; not for linking to people.
+     */
+    statusApiTemplate?: string;
     /** Description or instructions */
     description?: string;
     /**

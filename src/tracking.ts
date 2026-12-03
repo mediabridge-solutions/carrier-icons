@@ -25,6 +25,18 @@ export function getTrackingUrl(
 }
 
 /**
+ * The carrier's public JSON status endpoint for a tracking number (tracking.statusApiTemplate), or
+ * null when the carrier has none.
+ */
+export function getStatusApiUrl(
+  carrier: CarrierDefinition | null | undefined,
+  trackingNumber: string | null | undefined,
+): string | null {
+  if (!carrier || !trackingNumber || !carrier.tracking?.statusApiTemplate) return null;
+  return carrier.tracking.statusApiTemplate.replace('{trackingNumber}', encodeURIComponent(String(trackingNumber).trim()));
+}
+
+/**
  * The carrier a tracking number belongs to, judged by its format alone (CarrierTrackingConfig
  * numberPatterns). Returns null when no carrier or more than one carrier matches, so callers can
  * rely on a non-null answer.

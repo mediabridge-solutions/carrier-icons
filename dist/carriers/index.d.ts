@@ -12,6 +12,7 @@ export * from './dachser';
 export * from './dbSchenker';
 export * from './gebruederWeiss';
 export * from './planzer';
+export * from './spedifux';
 export * from './tnt';
 export * from './twentyFourPlus';
 export * from './manual';

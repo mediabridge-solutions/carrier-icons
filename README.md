@@ -179,6 +179,7 @@ const carrier = computed(() => getCarrier(props.carrierCode));
 | `db_schenker`| DB Schenker | Freight | DE | `schenker` |
 | `gebrueder_weiss`| Gebrüder Weiss | Freight | AT | `gw` |
 | `planzer` | Planzer Transport | Freight | CH | `planzer_paket` |
+| `spedifux` | SpediFux | Freight | LI | `spedi_fux` |
 | `tnt` | TNT Express | Express | NL | `tnt_express` |
 | `manual` | Manual / Forwarder | Manual | — | `other`, `custom`, `forwarder` |
 

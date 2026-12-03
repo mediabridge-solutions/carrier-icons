@@ -5,6 +5,8 @@ const {
   hasCarrier,
   listCarriers,
   getTrackingUrl,
+  getStatusApiUrl,
+  detectCarrierByTrackingNumber,
   renderCarrierBadgeElement,
   renderCarrierBadgesElement,
 } = require('../dist/index.js');
@@ -67,7 +69,7 @@ test('resolves compact codes, display names and full company names', () => {
   assert.equal(getCarrier('postat').code, 'post_at');
   assert.equal(getCarrier('Österreichische Post').code, 'post_at');
   assert.equal(getCarrier('DHL Paket').code, 'dhl');
-  assert.equal(getCarrier('SpediFux').code, 'planzer');
+  assert.equal(getCarrier('SpediFux').code, 'spedifux');
   assert.equal(getCarrier('planzer_classic').code, 'planzer');
   assert.equal(hasCarrier('Swiss Post'), true);
   assert.equal(hasCarrier('postch'), true);
@@ -97,4 +99,14 @@ test('carries platform-specific names where they differ from the standard name',
   assert.equal(getCarrier('swiss_post').platformNames, undefined);
   assert.equal(getCarrier('swiss_post').name, 'Swiss Post');
   assert.equal(getCarrier('ups').name, 'UPS');
+});
+
+test('SpediFux: own carrier, detected from its encrypted tracking id, links to its public page', () => {
+  const id = 'eyJpdiI6ImE3ZDcyNGE0NDIwNTEyMjRjNGI4MDUyYmZhMmM0ODVhIiwiY29udGVudCI6IjUxNmU2Y2QxMjZmOWJkODhmMWEwOGRhNTU5IiwiYXV0aFRhZyI6ImJjOTUyOTY2ODkzODQ2MzZhMjMyOTUwNjA2YTllMmUxIn0=';
+  const carrier = detectCarrierByTrackingNumber(id);
+  assert.equal(carrier && carrier.code, 'spedifux');
+  assert.equal(getTrackingUrl(carrier, id), `https://ship.spedifux.li/public/tracking/${encodeURIComponent(id)}`);
+  assert.equal(getStatusApiUrl(carrier, id), `https://api.spedifux.ch/public/tracking/${encodeURIComponent(id)}`);
+  assert.equal(getStatusApiUrl(getCarrier('planzer'), '91121857761210156424'), null);
+  assert.equal(detectCarrierByTrackingNumber('91121857761210156424'), null);
 });
